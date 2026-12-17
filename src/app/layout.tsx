@@ -22,11 +22,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://brunafassarela.com.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Dra. Bruna Fassarela | Esteticista Integrativa & Otomodelação",
+    default: "Dra. Bruna Fassarela | Esteticista Integrativa & Estética Auricular",
     template: "%s · Dra. Bruna Fassarela",
   },
   description:
-    "Para se olhar com outros olhos. Estética integrativa e otomodelação para adultos e crianças a partir de 7 anos, com mais de 20 anos de cuidado e rigor clínico.",
+    "Para se olhar com outros olhos. Estética integrativa e estética auricular para adultos e crianças a partir de 7 anos, com mais de 20 anos de cuidado e rigor clínico.",
   icons: {
     icon: "/img/favicon.png",
     shortcut: "/img/favicon.png",
@@ -35,8 +35,9 @@ export const metadata: Metadata = {
   keywords: [
     "Dra. Bruna Fassarela",
     "Esteticista Integrativa",
+    "Estética Auricular",
+    "Estética Auricular infantil",
     "Otomodelação",
-    "Otomodelação infantil",
     "Estética humanizada",
     "Cuidado individualizado",
   ],
@@ -59,7 +60,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Dra. Bruna Fassarela | Esteticista Integrativa",
-    description: "Para se olhar com outros olhos. Estética Integrativa e Otomodelação.",
+    description:
+      "Para se olhar com outros olhos. Estética Integrativa e Estética Auricular.",
     images: ["/img/bruna-portrait.jpg"],
   },
 };
