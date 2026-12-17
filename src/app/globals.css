@@ -1,26 +1,190 @@
 @import "tailwindcss";
 
+/* ─── Official Brand Typography (Liz Design 2026) ───────────────────────── */
+@font-face {
+  font-family: "Chelvin Serif";
+  src: url("/fonts/ChelvinSerif-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chelvin Serif";
+  src: url("/fonts/ChelvinSerif-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Einer Grotesk";
+  src: url("/fonts/EinerGrotesk-Thin.otf") format("opentype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Einer Grotesk";
+  src: url("/fonts/EinerGrotesk-ThinItalic.otf") format("opentype");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Einer Grotesk";
+  src: url("/fonts/EinerGrotesk-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Einer Grotesk";
+  src: url("/fonts/EinerGrotesk-LightItalic.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Einer Grotesk";
+  src: url("/fonts/EinerGrotesk-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Einer Grotesk";
+  src: url("/fonts/EinerGrotesk-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Einer Grotesk";
+  src: url("/fonts/EinerGrotesk-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Einer Grotesk";
+  src: url("/fonts/EinerGrotesk-HeavyItalic.otf") format("opentype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ─── Design System Tokens ─────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-espresso-deep: #23150f;
+  --color-espresso: #342118;
+  --color-cocoa: #56331f;
+  --color-bronze: #89604d;
+  --color-sand: #e8d8c8;
+  --color-sand-soft: #f3e9df;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-espresso-deep: #23150f;
+  --color-espresso: #342118;
+  --color-cocoa: #56331f;
+  --color-bronze: #89604d;
+  --color-sand: #e8d8c8;
+  --color-sand-soft: #f3e9df;
+
+  --font-display: "Chelvin Serif", var(--font-display-fallback), Georgia, serif;
+  --font-sans: "Einer Grotesk", var(--font-sans-fallback), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-espresso);
+  color: var(--color-sand);
+  scrollbar-width: thin;
+  scrollbar-color: #89604d #23150f;
+}
+
+/* ─── Brand Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #23150f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #89604d 0%, #56331f 100%);
+  border: 2px solid #23150f;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e8d8c8 0%, #89604d 100%);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--color-espresso);
+  color: var(--color-sand);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-brand {
+  font-family: var(--font-sans);
+}
+
+/* ─── Subtle Mineral Paper Grain Overlay ───────────────────────────────── */
+.mineral-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* ─── Tactile Architectural Sheen ──────────────────────────────────────── */
+@keyframes diagonalSheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.group:hover .card-sheen {
+  animation: diagonalSheen 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ─── Accessible Focus Rings ─────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 3px;
+}
+
+/* ─── Reduced Motion Guard ───────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
