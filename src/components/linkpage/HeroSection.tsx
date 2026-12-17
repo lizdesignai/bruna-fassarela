@@ -141,9 +141,16 @@ export function HeroSection({ profile, onOpenDrawer }: HeroSectionProps) {
             className="flex flex-col items-start text-left"
           >
             <h1 className="font-display text-[2.1rem] leading-[1.02] font-normal tracking-[-0.015em] text-sand sm:text-[2.65rem] md:text-[3.1rem] lg:text-[3.75rem]">
-              Para se <span className="italic text-sand/95">olhar</span>
-              <br />
-              com outros <span className="italic text-sand/95">olhos</span>.
+              {profile.headline.trim().toLowerCase() ===
+              "para se olhar com outros olhos." ? (
+                <>
+                  Para se <span className="italic text-sand/95">olhar</span>
+                  <br />
+                  com outros <span className="italic text-sand/95">olhos</span>.
+                </>
+              ) : (
+                profile.headline
+              )}
             </h1>
 
             <span

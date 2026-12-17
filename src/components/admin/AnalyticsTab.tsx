@@ -3,6 +3,9 @@
 import { BarChart3, Eye, MousePointerClick, TrendingUp, Users } from "lucide-react";
 import type { AnalyticsOverview } from "@/lib/data/defaults";
 
+const CARD_SHELL =
+  "min-w-0 overflow-hidden rounded-tl-[20px] rounded-tr-[3px] rounded-br-[20px] rounded-bl-[3px] border border-bronze/25 bg-sand-soft p-6 text-espresso";
+
 export function AnalyticsTab({ overview }: { overview: AnalyticsOverview }) {
   const maxLinkClicks = Math.max(
     1,
@@ -26,20 +29,19 @@ export function AnalyticsTab({ overview }: { overview: AnalyticsOverview }) {
 
   return (
     <div className="space-y-6">
-      {/* KPI Grid */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
           return (
             <div
               key={kpi.label}
-              className="rounded-[20px] border border-bronze/25 bg-sand-soft p-5 text-espresso"
+              className="min-w-0 rounded-tl-[18px] rounded-tr-[3px] rounded-br-[18px] rounded-bl-[3px] border border-bronze/25 bg-sand-soft p-5 text-espresso"
             >
               <div className="flex items-center justify-between text-cocoa/75">
-                <span className="text-[11px] font-normal tracking-[0.12em] uppercase">
+                <span className="truncate text-[11px] font-normal tracking-[0.12em] uppercase">
                   {kpi.label}
                 </span>
-                <Icon className="h-4 w-4" strokeWidth={1.4} />
+                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.4} />
               </div>
               <p className="font-display mt-3 text-3xl font-normal text-espresso">
                 {kpi.value}
@@ -49,9 +51,8 @@ export function AnalyticsTab({ overview }: { overview: AnalyticsOverview }) {
         })}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Clicks per link */}
-        <div className="rounded-[22px] border border-bronze/25 bg-sand-soft p-6 text-espresso">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className={CARD_SHELL}>
           <div className="flex items-center gap-2 text-cocoa">
             <BarChart3 className="h-4 w-4" strokeWidth={1.4} />
             <h2 className="text-xs font-normal tracking-[0.18em] uppercase">
@@ -68,9 +69,9 @@ export function AnalyticsTab({ overview }: { overview: AnalyticsOverview }) {
               overview.clicksByLink.map((item) => {
                 const widthPct = Math.round((item.clicks / maxLinkClicks) * 100);
                 return (
-                  <div key={item.slug}>
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="truncate pr-3 font-normal text-espresso">
+                  <div key={item.slug} className="min-w-0">
+                    <div className="flex items-center justify-between gap-3 text-sm">
+                      <span className="min-w-0 truncate font-normal text-espresso">
                         {item.title}
                       </span>
                       <span className="shrink-0 text-xs font-normal text-cocoa">
@@ -90,9 +91,8 @@ export function AnalyticsTab({ overview }: { overview: AnalyticsOverview }) {
           </div>
         </div>
 
-        {/* Traffic sources & 14-day trend */}
-        <div className="space-y-6">
-          <div className="rounded-[22px] border border-bronze/25 bg-sand-soft p-6 text-espresso">
+        <div className="min-w-0 space-y-6">
+          <div className={CARD_SHELL}>
             <h2 className="text-xs font-normal tracking-[0.18em] text-cocoa uppercase">
               Origens de Acesso (UTMs)
             </h2>
@@ -105,17 +105,21 @@ export function AnalyticsTab({ overview }: { overview: AnalyticsOverview }) {
                 overview.topSources.map((src) => (
                   <div
                     key={src.source}
-                    className="flex items-center justify-between rounded-xl border border-bronze/15 bg-sand/50 px-3.5 py-2 text-sm"
+                    className="flex items-center justify-between gap-3 rounded-tl-[10px] rounded-tr-[2px] rounded-br-[10px] rounded-bl-[2px] border border-bronze/15 bg-sand/50 px-3.5 py-2 text-sm"
                   >
-                    <span className="font-normal text-espresso">{src.source}</span>
-                    <span className="text-xs text-cocoa">{src.count} visitas</span>
+                    <span className="min-w-0 truncate font-normal text-espresso">
+                      {src.source}
+                    </span>
+                    <span className="shrink-0 text-xs text-cocoa">
+                      {src.count} visitas
+                    </span>
                   </div>
                 ))
               )}
             </div>
           </div>
 
-          <div className="rounded-[22px] border border-bronze/25 bg-sand-soft p-6 text-espresso">
+          <div className={CARD_SHELL}>
             <h2 className="text-xs font-normal tracking-[0.18em] text-cocoa uppercase">
               Atividade dos Últimos 14 Dias
             </h2>
@@ -131,7 +135,7 @@ export function AnalyticsTab({ overview }: { overview: AnalyticsOverview }) {
                   >
                     <div className="flex h-20 w-full items-end">
                       <div
-                        className="w-full rounded-t-md bg-cocoa/80 transition-all hover:bg-espresso"
+                        className="w-full rounded-t-sm bg-cocoa/80 transition-all hover:bg-espresso"
                         style={{ height: `${Math.max(8, heightPct)}%` }}
                       />
                     </div>

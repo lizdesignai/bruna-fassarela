@@ -59,7 +59,7 @@ export function LeadsTab({
                 key={key}
                 type="button"
                 onClick={() => setFilter(key)}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs tracking-[0.06em] transition-colors ${
+                className={`cursor-pointer rounded-tl-[10px] rounded-tr-[2px] rounded-br-[10px] rounded-bl-[2px] px-3.5 py-1.5 text-xs tracking-[0.06em] transition-colors ${
                   filter === key
                     ? "bg-sand text-espresso font-normal"
                     : "border border-sand/20 text-sand/80 hover:border-sand/45"
@@ -84,7 +84,7 @@ export function LeadsTab({
             a.click();
             URL.revokeObjectURL(url);
           }}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-sand/25 px-4 py-2 text-xs font-normal tracking-[0.08em] text-sand uppercase transition-colors hover:border-sand/60"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-tl-[10px] rounded-tr-[2px] rounded-br-[10px] rounded-bl-[2px] border border-sand/25 px-4 py-2 text-xs font-normal tracking-[0.08em] text-sand uppercase transition-colors hover:border-sand/60"
         >
           <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
           <span>Exportar CSV</span>
@@ -92,7 +92,7 @@ export function LeadsTab({
       </div>
 
       {visible.length === 0 ? (
-        <div className="rounded-[22px] border border-bronze/25 bg-sand-soft p-8 text-center text-espresso">
+        <div className="rounded-tl-[20px] rounded-tr-[3px] rounded-br-[20px] rounded-bl-[3px] border border-bronze/25 bg-sand-soft p-8 text-center text-espresso">
           <p className="font-display text-xl">Nenhum pré-atendimento encontrado</p>
           <p className="mt-1 text-sm font-light text-cocoa">
             Quando pacientes preencherem o formulário guiado na linkpage, eles aparecerão aqui.
@@ -107,18 +107,18 @@ export function LeadsTab({
             return (
               <div
                 key={lead.id}
-                className="flex flex-col justify-between gap-4 rounded-[20px] border border-bronze/25 bg-sand-soft p-5 text-espresso sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-4 overflow-hidden rounded-tl-[18px] rounded-tr-[3px] rounded-br-[18px] rounded-bl-[3px] border border-bronze/25 bg-sand-soft p-5 text-espresso sm:flex-row sm:items-center"
               >
-                <div className="space-y-1">
+                <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-normal text-espresso">
+                    <h3 className="truncate text-base font-normal text-espresso">
                       {lead.name}
                     </h3>
-                    <span className="rounded-full bg-cocoa/10 px-2.5 py-0.5 text-[11px] text-cocoa">
+                    <span className="rounded-tl-[6px] rounded-tr-[1px] rounded-br-[6px] rounded-bl-[1px] border border-bronze/30 px-2.5 py-0.5 text-[11px] text-cocoa">
                       {lead.interest}
                     </span>
                     {lead.utmSource ? (
-                      <span className="rounded-full border border-bronze/25 px-2 py-0.5 text-[10px] text-cocoa/75">
+                      <span className="border border-bronze/25 px-2 py-0.5 text-[10px] text-cocoa/75">
                         via {lead.utmSource}
                       </span>
                     ) : null}
@@ -128,11 +128,13 @@ export function LeadsTab({
                     {new Date(lead.createdAt).toLocaleString("pt-BR")}
                   </p>
                   {lead.notes ? (
-                    <p className="text-xs italic text-cocoa/85">“{lead.notes}”</p>
+                    <p className="break-words text-xs italic text-cocoa/85">
+                      “{lead.notes}”
+                    </p>
                   ) : null}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex shrink-0 flex-wrap items-center gap-2.5">
                   <select
                     aria-label={`Status de ${lead.name}`}
                     disabled={updatingId === lead.id}
@@ -140,7 +142,7 @@ export function LeadsTab({
                     onChange={(e) =>
                       handleStatusChange(lead.id, e.target.value as LeadStatus)
                     }
-                    className="rounded-full border border-bronze/30 bg-sand px-3.5 py-2 text-xs text-espresso focus:outline-none"
+                    className="rounded-tl-[10px] rounded-tr-[2px] rounded-br-[10px] rounded-bl-[2px] border border-bronze/30 bg-sand px-3.5 py-2 text-xs text-espresso focus:outline-none"
                   >
                     {(Object.keys(STATUS_LABELS) as LeadStatus[]).map((st) => (
                       <option key={st} value={st}>
@@ -153,7 +155,7 @@ export function LeadsTab({
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-espresso px-4 py-2 text-xs font-normal text-sand transition-colors hover:bg-cocoa"
+                    className="inline-flex items-center gap-1.5 rounded-tl-[10px] rounded-tr-[2px] rounded-br-[10px] rounded-bl-[2px] bg-espresso px-4 py-2 text-xs font-normal text-sand transition-colors hover:bg-cocoa"
                   >
                     <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>WhatsApp</span>
